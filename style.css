@@ -1,0 +1,124 @@
+/* ---------- Colors in one place so they're easy to change ---------- */
+:root {
+  --page-bg: #1d2433;
+  --body-bg: #262f43;
+  --display-bg: #121826;
+  --key-bg: #36405a;
+  --key-hover: #424e6c;
+  --text: #f1f4fa;
+  --text-dim: #8d98b3;
+  --operator: #e8a33d;      /* amber: + − × ÷ */
+  --operator-text: #1d2433;
+  --equals: #3fb8a4;        /* teal: = */
+  --clear: #e0645c;         /* red: C */
+  --error: #ff8a80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;                 /* centers the calculator on the page */
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--page-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Calculator body ---------- */
+.calculator {
+  width: 100%;
+  max-width: 340px;              /* never wider than 340px on desktop */
+  padding: 18px;
+  background: var(--body-bg);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Display ---------- */
+.display {
+  min-height: 96px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--display-bg);
+  border-radius: 12px;
+  text-align: right;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.display-history {
+  min-height: 22px;
+  font-size: 1rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.display-current {
+  margin-top: 6px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;       /* long numbers wrap instead of overflowing */
+}
+
+/* Added by JavaScript when something goes wrong (e.g. divide by zero) */
+.display-current.error {
+  font-size: 1.3rem;
+  color: var(--error);
+}
+
+/* ---------- Button grid: 4 equal columns ---------- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  padding: 0;
+  height: 62px;
+  border: none;
+  border-radius: 12px;
+  background: var(--key-bg);
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+.key:hover  { background: var(--key-hover); }
+.key:active { transform: scale(0.95); }   /* small "press" effect */
+
+.key:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.key-operator { background: var(--operator); color: var(--operator-text); }
+.key-operator:hover { background: #f0b255; }
+
+.key-equals {
+  grid-row: span 2;              /* = is two rows tall */
+  height: auto;
+  background: var(--equals);
+  color: var(--operator-text);
+  font-size: 1.8rem;
+}
+.key-equals:hover { background: #55cbb7; }
+
+.key-clear { background: var(--clear); color: var(--operator-text); }
+.key-clear:hover { background: #e9807a; }
+
+.key-zero { grid-column: span 2; }  /* 0 is two columns wide */
+
+/* ---------- Smaller phones ---------- */
+@media (max-width: 360px) {
+  .calculator { padding: 12px; }
+  .key { height: 54px; font-size: 1.2rem; }
+  .display-current { font-size: 1.8rem; }
+}
